@@ -1,0 +1,13 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: data-api
+
+security:
+  internal-token: ${INTERNAL_TOKEN:please-change-me}
+
+logging:
+  level:
+    org.springframework.web: INFO

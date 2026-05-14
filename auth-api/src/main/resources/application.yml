@@ -1,0 +1,36 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: auth-api
+  datasource:
+    url: ${POSTGRES_URL:jdbc:postgresql://localhost:5432/appdb}
+    username: ${POSTGRES_USER:app}
+    password: ${POSTGRES_PASSWORD:app_password}
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:please-change-me-please-change-me-32+chars}
+    ttl-seconds: 3600
+
+data-api:
+  base-url: ${DATA_API_URL:http://localhost:8081}
+  internal-token: ${INTERNAL_TOKEN:please-change-me}
+
+logging:
+  level:
+    org.springframework.web: INFO
+    org.hibernate.SQL: WARN
